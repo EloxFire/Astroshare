@@ -22,7 +22,7 @@ export const routes = {
   contact: {
     path: '/contact',
     label: 'Contact',
-    navbarVisible: false,
+    navbarVisible: true,
     sections: {}
   },
   cgv: {
