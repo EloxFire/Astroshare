@@ -1,0 +1,72 @@
+@use '../../globals.scss';
+
+.download-cta {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(globals.$white, 0.15);
+  overflow: hidden;
+  margin-top: 24px;
+  margin-bottom: 80px;
+
+  @media screen and (max-width: 992px) {
+    margin-bottom: 40px;
+  }
+
+  .download-cta-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+      url('/images/m64_ifn.jpeg');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    filter: blur(2px) brightness(0.6);
+    transform: scale(1.04); // compensate for blur edge
+  }
+
+  .download-cta-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 80px 48px;
+    gap: 24px;
+
+    @media screen and (max-width: 992px) {
+      padding: 56px 28px;
+      gap: 20px;
+    }
+  }
+
+  .download-cta-logo {
+    height: 32px;
+    width: auto;
+    opacity: 0.6;
+  }
+
+  h2 {
+    font-family: globals.$gilroy-font;
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: globals.$white;
+    margin: 0;
+    max-width: 700px;
+
+    @media screen and (max-width: 992px) { font-size: 2rem; }
+  }
+
+  p {
+    font-family: globals.$gilroy-font;
+    font-size: 1.1rem;
+    color: rgba(globals.$white, 0.65);
+    max-width: 520px;
+    line-height: 1.6;
+    margin: 0;
+
+    @media screen and (max-width: 992px) { font-size: 1rem; }
+  }
+}

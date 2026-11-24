@@ -3,49 +3,45 @@
 .reviews-container {
   display: flex;
   flex-direction: column;
+  gap: 48px;
+  margin-bottom: 24px;
 
-  @media screen and (max-width: 992px) {
-    margin-top: 50px;
-  }
+  @media (max-width: 992px) { gap: 32px; }
+}
 
-  .reviews-title{
-    text-transform: uppercase;
-    font-family: globals.$gilroy-font;
-    font-size: 2rem;
-    font-weight: 900;
-    text-align: center;
+.reviews-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
 
-    @media screen and (max-width: 992px) {
-      font-size: 1.8rem;
-      text-align: left;
-    }
-  }
+.reviews-title {
+  font-family: globals.$gilroy-font;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: globals.$white;
+  margin: 0;
 
-  .reviews-subtitle {
-    font-family: globals.$dmmono-font;
-    font-size: 1rem;
-    font-weight: 400;
-    text-align: center;
-    opacity: .5;
+  @media (max-width: 992px) { font-size: 1.5rem; }
+}
 
-    @media screen and (max-width: 992px) {
-      font-size: 0.8rem;
-      text-align: left;
-    }
-  }
+.reviews-subtitle {
+  font-family: globals.$dmmono-font;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: rgba(globals.$white, 0.4);
+  margin: 0;
+}
 
-  .cards-container {
-    margin-top: 50px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 10px;
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 
-    @media screen and (max-width: 992px) {
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      margin-top: 20px;
-    }
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }

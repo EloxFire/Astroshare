@@ -1,126 +1,213 @@
 @use '../../globals.scss';
 
-.features-section {
+// ── Section wrapper ───────────────────────────────────
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  margin-bottom: 24px;
+
+  @media (max-width: 992px) { gap: 56px; margin-bottom: 16px; }
+}
+
+// ── Header ───────────────────────────────────────────
+.features-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+
+  h2 {
+    font-family: globals.$gilroy-font;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: globals.$white;
+    margin: 0;
+    line-height: 1.2;
+
+    @media (max-width: 992px) { font-size: 1.7rem; }
+  }
+
+  p {
+    font-family: globals.$gilroy-font;
+    font-size: 0.95rem;
+    color: rgba(globals.$white, 0.5);
+    line-height: 1.65;
+    max-width: 500px;
+    margin: 0;
+  }
+}
+
+// ── Pillars ───────────────────────────────────────────
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.pillar {
+  border: 1px solid rgba(globals.$white, 0.08);
+  border-radius: 14px;
+  padding: 28px 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 100px;
-  margin-bottom: 100px;
+  transition: border-color 200ms ease;
 
-  @media screen and (max-width: 992px) {
-    margin-top: 50px;
+  &:hover { border-color: rgba(globals.$accent, 0.25); }
+
+  .pillar-num {
+    font-family: globals.$dmmono-font;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: globals.$accent;
   }
 
-  .section-title{
-    font-size: 32px;
-    text-transform: uppercase;
+  .pillar-title {
     font-family: globals.$gilroy-font;
-    font-weight: 900;
-    margin-bottom: 20px;
-
-    @media screen and (max-width: 992px) {
-      font-size: 1.8rem;
-      margin-bottom: 0px;
-    }
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: globals.$white;
+    margin: 0;
   }
 
-  .selector{
+  .pillar-desc {
+    font-family: globals.$gilroy-font;
+    font-size: 0.88rem;
+    color: rgba(globals.$white, 0.5);
+    line-height: 1.65;
+    margin: 0;
+  }
+}
+
+// ── Spotlights ────────────────────────────────────────
+.spotlights {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+
+  @media (max-width: 992px) { gap: 56px; }
+}
+
+.spotlight {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+
+  &.reversed {
+    grid-template-columns: 1.1fr 1fr;
+    .spotlight-visual { order: -1; }
+  }
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+
+    &.reversed .spotlight-visual { order: unset; }
+  }
+}
+
+.spotlight-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h3 {
+    font-family: globals.$gilroy-font;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: globals.$white;
+    margin: 0;
+    line-height: 1.25;
+
+    @media (max-width: 992px) { font-size: 1.3rem; }
+  }
+
+  p {
+    font-family: globals.$gilroy-font;
+    font-size: 0.92rem;
+    color: rgba(globals.$white, 0.55);
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+.spotlight-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
     display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: globals.$gilroy-font;
+    font-size: 0.88rem;
+    color: rgba(globals.$white, 0.75);
+  }
 
-    @media screen and (max-width: 992px) {
-      flex-direction: column;
+  .point-dot {
+    flex-shrink: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: globals.$accent;
+  }
+}
 
-    }
+.spotlight-visual {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(globals.$white, 0.08);
+  background: rgba(globals.$white, 0.02);
 
-    .illustration-side{
-      width: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      // background-color: red;
-  
-      .illustration{
-        max-width: 90%;
-      }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
 
-      @media screen and (max-width: 992px) {
-        display: none;
-      }
-    }
-  
-    .menu-side{
-      width: 40%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+// ── Extra features ────────────────────────────────────
+.extra-features {
+  border: 1px solid rgba(globals.$white, 0.08);
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 
-      @media screen and (max-width: 992px) {
-        width: 100%;
-        margin-top: 0px;
-      }
+  @media (max-width: 992px) { padding: 24px 20px; }
+}
 
-      .menu-button{
-        background: none;
-        outline: none;
-        border: none;
-        padding: 20px 0;
-        border-bottom: 1px solid globals.$white;
-        text-align: left;
+.extra-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
-        .menu-button-header{
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
+.extra-tag {
+  font-family: globals.$dmmono-font;
+  font-size: 0.78rem;
+  color: rgba(globals.$white, 0.6);
+  background: rgba(globals.$white, 0.04);
+  border: 1px solid rgba(globals.$white, 0.08);
+  border-radius: 8px;
+  padding: 7px 14px;
+  transition: border-color 150ms ease, color 150ms ease;
 
-          p{
-            font-weight: 500;
-            font-family: globals.$dmmono-font;
-            font-size: 20px;
-
-            @media screen and (max-width: 992px) {
-              font-size: 16px;
-            }
-          }
-
-          img{
-            width: 25px;
-            height: 25px;
-            transition: transform 0.3s ease;
-
-            &.accent {
-              filter: brightness(0) saturate(100%) invert(86%) sepia(27%) saturate(1086%) hue-rotate(349deg) brightness(100%) contrast(95%);
-            }
-
-            @media screen {
-              width: 20px;
-              height: 20px;
-            }
-          }
-        }
-
-        .button-content{
-          font-family: globals.$gilroy-font;
-          font-size: 18px;
-          margin-top: 5px;
-
-          @media screen and (max-width: 992px) {
-            font-size: 16px;
-          }
-        }
-
-        .button-illustration{
-          width: 75%;
-          height: auto;
-          display: block;
-          margin-left: auto;
-          margin-right: auto;
-          margin-top: 20px;
-
-          @media screen and (min-width: 992px) {
-            display: none;
-          }
-        }
-      }
-    }
+  &:hover {
+    border-color: rgba(globals.$accent, 0.35);
+    color: globals.$white;
   }
 }
