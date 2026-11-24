@@ -7,7 +7,13 @@
   align-items: center;
   position: relative;
   border-bottom: 1px solid rgba(globals.$white, globals.$border-opacity-default);
-  padding: 0;
+  margin: 0 calc(-1 * clamp(20px, 10vw, 200px));
+  padding: 0 clamp(20px, 10vw, 200px);
+
+  @media screen and (max-width: 992px) {
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
 
   display: flex;
   justify-content: space-between;

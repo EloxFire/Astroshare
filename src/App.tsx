@@ -8,6 +8,7 @@ import Footer from "./components/Footer.tsx";
 // import Contact from "./pages/Contact.tsx";
 import { Cgv } from "./pages/statics/Cgv.tsx";
 import PrivacyPolicy from "./pages/statics/PrivacyPolicy.tsx";
+import MentionsLegales from "./pages/statics/LegalNotice.tsx";
 
 function App() {
 
@@ -23,6 +24,8 @@ function App() {
         {/* Static pages */}
         <Route element={<Cgv />} path={routes.cgv.path} />
         <Route element={<PrivacyPolicy />} path={routes.privacy.path} />
+        <Route element={<MentionsLegales />} path={routes.legalNotice.path} />
+
       </Routes>
       <Footer/>
     </>

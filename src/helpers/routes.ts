@@ -60,5 +60,11 @@ export const routes = {
     label: 'Feuille de route',
     navbarVisible: false,
     sections: {}
+  },
+  legalNotice: {
+    path: '/mentions-legales',
+    label: 'Mentions légales',
+    navbarVisible: false,
+    sections: {}
   }
 }

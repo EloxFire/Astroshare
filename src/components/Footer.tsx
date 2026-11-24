@@ -101,6 +101,7 @@ const Footer = () => {
         <div className="legal-links">
           <a className="footer-link" href={routes.cgv.path}>{routes.cgv.label}</a>
           <a className="footer-link" href={routes.privacy.path}>{routes.privacy.label}</a>
+          <a className="footer-link" href={routes.legalNotice.path}>{routes.legalNotice.label}</a>
         </div>
       </div>
     </footer>

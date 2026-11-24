@@ -3,6 +3,8 @@
 .hero {
   position: relative;
   border-radius: 20px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
   border: 1px solid rgba(globals.$white, 0.12);
   overflow: hidden;
   margin-bottom: 16px;
@@ -29,18 +31,18 @@
     z-index: 1;
     display: flex;
     align-items: flex-end;
-    min-height: 86vh;
-    padding: 64px;
+    min-height: clamp(460px, 62vh, 660px);
+    padding: 48px 64px;
     gap: 48px;
 
-    @media (max-width: 1100px) { padding: 48px; }
+    @media (max-width: 1100px) { padding: 40px 48px; }
     @media (max-width: 992px)  {
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 56px 28px 0;
+      padding: 48px 28px 0;
       min-height: unset;
-      gap: 40px;
+      gap: 32px;
     }
   }
 
@@ -51,7 +53,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 24px;
-    padding-bottom: 64px;
+    padding-bottom: 40px;
 
     @media (max-width: 992px) {
       align-items: center;
@@ -101,7 +103,7 @@
     display: flex;
     justify-content: flex-end;
     align-items: flex-end;
-    min-height: 86vh;
+    min-height: clamp(460px, 62vh, 660px);
     overflow: hidden;
 
     @media (max-width: 992px) {
@@ -111,14 +113,14 @@
     }
 
     img {
-      max-height: 86vh;
+      max-height: clamp(420px, 60vh, 620px);
       max-width: 100%;
       object-fit: contain;
       object-position: bottom;
       display: block;
 
       @media (max-width: 992px) {
-        max-height: 52vh;
+        max-height: 44vh;
       }
     }
   }
