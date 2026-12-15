@@ -46,7 +46,7 @@
     border-radius: 6px;
     text-decoration: none;
     color: globals.$white;
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     font-size: 0.9rem;
     transition: background-color 0.15s ease;
 
@@ -67,7 +67,7 @@
     margin-top: 20px;
 
     .dd-trigger {
-      font-family: globals.$dmmono-font;
+      font-family: globals.$dm-font;
       font-size: 1rem;
       font-weight: 500;
       color: globals.$black;
@@ -90,10 +90,10 @@
   &.navbar {
     .dd-trigger {
       background-color: globals.$accent;
-      color: globals.$black;
+      color: globals.$white;
       border-radius: globals.$radius-default;
       padding: 10px;
-      font-family: globals.$gilroy-font;
+      font-family: globals.$zt-font;
       font-weight: 900;
       text-transform: uppercase;
       font-size: 0.75rem;

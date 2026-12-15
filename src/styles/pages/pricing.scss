@@ -77,7 +77,7 @@
       font-size: 0.9rem;
       color: rgba(globals.$white, 0.7);
       text-transform: uppercase;
-      font-family: globals.$dmmono-font;
+      font-family: globals.$dm-font;
     }
   }
 }
@@ -154,7 +154,7 @@
   left: 32px;
   padding: 6px 12px;
   font-size: 0.75rem;
-  font-family: globals.$dmmono-font;
+  font-family: globals.$dm-font;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -186,7 +186,7 @@
     font-size: 0.9rem;
     color: rgba(globals.$white, 0.7);
     text-transform: uppercase;
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
   }
 }
 
@@ -211,7 +211,7 @@
   border-radius: globals.$radius-default;
   background-color: globals.$accent;
   color: globals.$black;
-  font-family: globals.$gilroy-font;
+  font-family: globals.$zt-font;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 180ms ease, transform 180ms ease;
@@ -232,7 +232,7 @@
     border-radius: globals.$radius-default;
     background-color: globals.$accent;
     color: globals.$black;
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 1rem;
     font-weight: 600;
     transition: background-color 180ms ease;

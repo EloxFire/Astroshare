@@ -64,7 +64,7 @@
   // ── Badge ────────────────────────────────────────────
   .sevun-nova-pill {
     display: inline-block;
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -92,7 +92,7 @@
 
   // ── Tagline ──────────────────────────────────────────
   .sevun-nova-tagline {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 1.8rem;
     line-height: 1.35;
     color: globals.$white;
@@ -139,7 +139,7 @@
       border-radius: 50%;
       border: 1px solid globals.$accent;
       color: globals.$accent;
-      font-family: globals.$dmmono-font;
+      font-family: globals.$dm-font;
       font-size: 0.85rem;
       display: flex;
       align-items: center;
@@ -147,7 +147,7 @@
     }
 
     .pillar-label {
-      font-family: globals.$gilroy-font;
+      font-family: globals.$zt-font;
       font-size: 1.1rem;
       font-weight: 700;
       color: globals.$white;
@@ -156,7 +156,7 @@
     }
 
     .pillar-desc {
-      font-family: globals.$gilroy-font;
+      font-family: globals.$zt-font;
       font-size: 1rem;
       color: rgba(globals.$white, 0.6);
       margin: 0;
@@ -221,7 +221,7 @@
   }
 
   .sevun-nova-price-label {
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -235,7 +235,7 @@
     gap: 6px;
 
     .price-amount {
-      font-family: globals.$gilroy-font;
+      font-family: globals.$zt-font;
       font-size: 3.5rem;
       font-weight: 800;
       color: globals.$white;
@@ -243,7 +243,7 @@
     }
 
     .price-period {
-      font-family: globals.$dmmono-font;
+      font-family: globals.$dm-font;
       font-size: 1rem;
       color: rgba(globals.$white, 0.6);
     }
@@ -255,7 +255,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     font-size: 1rem;
     font-weight: 500;
     color: globals.$black;
@@ -277,7 +277,7 @@
   }
 
   .sevun-nova-disclaimer {
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     font-size: 0.72rem;
     color: rgba(globals.$white, 0.35);
     margin: 0;

@@ -1,13 +1,12 @@
 import { routes } from '../helpers/routes';
 import '../styles/components/navbar.scss';
 import { useState } from 'react';
-import { DownloadDropdown } from './buttons/DownloadDropdown';
 
 const Navbar = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div id={"navbar"}>
-			<p className={"title"}>Astroshare</p>
+			<img src="/images/logos/logo_white.png" alt="Logo Astroshare" className="logo" />
 			<button
 				className={"menu-toggle"}
 				aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -32,9 +31,10 @@ const Navbar = () => {
 						})
 					}
 				</ul>
-				<DownloadDropdown label="Télécharger" variant="navbar" className="dropdown" />
 			</nav>
-			<DownloadDropdown label="Téléchargez Astroshare" variant="navbar" />
+			<button className="cta-download" onClick={() => window.open(routes.appstore.path, '_blank')}>
+					Télécharger l'app
+				</button>
 		</div>
 	);
 };

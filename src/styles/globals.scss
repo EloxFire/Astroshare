@@ -5,8 +5,8 @@
 // Single source of truth for horizontal padding.
 // Everything else (navbar, sections) inherits this.
 body {
-  background-color: variables.$black;
-  padding: 16px clamp(20px, 10vw, 200px);
+  background-color: variables.$primary;
+  // padding: 16px clamp(20px, 10vw, 200px);
 
   @media screen and (max-width: 992px) {
     padding: 10px 16px;
@@ -16,7 +16,7 @@ body {
 // ── Shared utilities ──────────────────────────────────
 .section-label {
   display: inline-block;
-  font-family: variables.$dmmono-font;
+  font-family: variables.$dm-font;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -31,12 +31,12 @@ h1, h2, h3, h4, h5, h6 {
   color: variables.$white;
   margin: 0;
   padding: 0;
-  font-family: variables.$gilroy-font;
+  font-family: variables.$zt-font;
 }
 
 p {
   color: variables.$white;
-  font-family: variables.$gilroy-font;
+  font-family: variables.$zt-font;
   font-size: 1rem;
   margin: 0;
 }

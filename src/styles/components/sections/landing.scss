@@ -1,50 +1,11 @@
-@use '../../globals.scss';
+@use '../../globals';
 
 .hero {
-  position: relative;
-  border-radius: 20px;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  border: 1px solid rgba(globals.$white, 0.12);
-  overflow: hidden;
-  margin-bottom: 16px;
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(0,0,0,0.95) 50%, rgba(0,0,0,0.25)),
-      url('/images/m64_ifn.jpeg');
+  background-image:
+    linear-gradient(to right, rgba(globals.$primary,0.30) 25%, rgba(globals.$primary,0.30)),
+    url('/images/m64_ifn.jpeg');
     background-size: cover;
     background-position: center;
-    z-index: 0;
-
-    @media (max-width: 992px) {
-      background-image:
-        linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.88)),
-        url('/images/m64_ifn.jpeg');
-    }
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: flex-end;
-    min-height: clamp(460px, 62vh, 660px);
-    padding: 48px 64px;
-    gap: 48px;
-
-    @media (max-width: 1100px) { padding: 40px 48px; }
-    @media (max-width: 992px)  {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 48px 28px 0;
-      min-height: unset;
-      gap: 32px;
-    }
-  }
 
   .hero-text {
     flex: 0 0 auto;
@@ -63,7 +24,7 @@
   }
 
   .hero-label {
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -71,7 +32,7 @@
   }
 
   h1 {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 3.2rem;
     font-weight: 900;
     text-transform: uppercase;
@@ -84,7 +45,7 @@
   }
 
   .hero-desc {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 1.05rem;
     line-height: 1.65;
     color: rgba(globals.$white, 0.65);
@@ -92,7 +53,7 @@
   }
 
   .hero-note {
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     font-size: 0.68rem;
     letter-spacing: 0.04em;
     color: rgba(globals.$white, 0.3);

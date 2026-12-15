@@ -20,7 +20,7 @@
   font-size: 0.85rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-family: globals.$dmmono-font;
+  font-family: globals.$dm-font;
   color: rgba(globals.$white, 0.65);
   text-decoration: none;
   transition: color 150ms ease, transform 150ms ease;
@@ -36,7 +36,7 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: rgba(globals.$white, 0.68);
-  font-family: globals.$dmmono-font;
+  font-family: globals.$dm-font;
 }
 
 .about-lead {

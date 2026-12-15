@@ -19,7 +19,7 @@
   gap: 14px;
 
   h2 {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 2.2rem;
     font-weight: 800;
     color: globals.$white;
@@ -30,7 +30,7 @@
   }
 
   p {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 0.95rem;
     color: rgba(globals.$white, 0.5);
     line-height: 1.65;
@@ -63,14 +63,14 @@
   &:hover { border-color: rgba(globals.$accent, 0.25); }
 
   .pillar-num {
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     font-size: 0.68rem;
     letter-spacing: 0.1em;
     color: globals.$accent;
   }
 
   .pillar-title {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 1.05rem;
     font-weight: 700;
     color: globals.$white;
@@ -78,7 +78,7 @@
   }
 
   .pillar-desc {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 0.88rem;
     color: rgba(globals.$white, 0.5);
     line-height: 1.65;
@@ -120,7 +120,7 @@
   gap: 16px;
 
   h3 {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 1.55rem;
     font-weight: 800;
     color: globals.$white;
@@ -131,7 +131,7 @@
   }
 
   p {
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 0.92rem;
     color: rgba(globals.$white, 0.55);
     line-height: 1.7;
@@ -151,7 +151,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-size: 0.88rem;
     color: rgba(globals.$white, 0.75);
   }
@@ -197,7 +197,7 @@
 }
 
 .extra-tag {
-  font-family: globals.$dmmono-font;
+  font-family: globals.$dm-font;
   font-size: 0.78rem;
   color: rgba(globals.$white, 0.6);
   background: rgba(globals.$white, 0.04);

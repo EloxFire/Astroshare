@@ -37,7 +37,7 @@
           content: attr(data-author);
           color: globals.$black;
           font-size: 25px;
-          font-family: globals.$gilroy-font;
+          font-family: globals.$zt-font;
           font-weight: 900;
         }
 
@@ -56,7 +56,7 @@
         flex-direction: column;
 
         .author-name{
-          font-family: globals.$dmmono-font;
+          font-family: globals.$dm-font;
           font-weight: 700;
           font-size: 20px;
           color: globals.$white;
@@ -67,7 +67,7 @@
         }
 
         .review-date{
-          font-family: globals.$dmmono-font;
+          font-family: globals.$dm-font;
           font-weight: 400;
           font-size: 14px;
           color: rgba(globals.$white, .5);
@@ -99,7 +99,7 @@
 
   .review-content{
     .review-text{
-      font-family: globals.$gilroy-font;
+      font-family: globals.$zt-font;
       font-weight: 400;
       font-size: 1.2rem;
       color: globals.$white;

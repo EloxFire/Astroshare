@@ -1,21 +1,33 @@
 export const routes = {
   home: {
     path: '/',
-    label: 'Accueil',
+    label: 'L\'application',
     navbarVisible: true,
     sections: {
-      features: '/#fonctionnalités',
+      features: '/#fonctionnalites',
     }
   },
   about: {
     path: '/a-propos',
     label: 'À propos',
-    navbarVisible: true,
+    navbarVisible: false,
     sections: {}
   },
   pricing: {
     path: '/tarifs',
     label: 'Tarifs',
+    navbarVisible: true,
+    sections: {}
+  },
+  school_workshops: {
+    path: '/ateliers-scolaires',
+    label: 'Ateliers scolaires',
+    navbarVisible: true,
+    sections: {}
+  },
+  community: {
+    path: '/communaute',
+    label: 'Communauté',
     navbarVisible: true,
     sections: {}
   },

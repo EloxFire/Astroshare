@@ -9,7 +9,7 @@
     color: white;
     font-size: 2.2rem;
     text-transform: uppercase;
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     margin-bottom: 20px;
 
     span{
@@ -47,7 +47,7 @@
     .loc-description{
       font-size: 1.2rem;
       font-weight: 500;
-      font-family: globals.$gilroy-font;
+      font-family: globals.$zt-font;
 
       @media screen and (max-width: 992px) {
         font-size: 1rem;
@@ -65,7 +65,7 @@
         font-size: 0.9rem;
         color: rgba(globals.$white, .5);
         font-weight: 500;
-        font-family: globals.$dmmono-font;
+        font-family: globals.$dm-font;
         margin-top: 5px;
 
         @media screen and (max-width: 992px) {

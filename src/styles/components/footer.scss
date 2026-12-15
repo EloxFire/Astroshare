@@ -36,14 +36,14 @@
   .footer-title {
     font-size: 1.1rem;
     font-weight: 600;
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     color: globals.$white;
   }
 
   .footer-description {
     font-size: 0.95rem;
     line-height: 1.5;
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     font-weight: 400;
     color: rgba(globals.$white, 0.85);
 
@@ -87,7 +87,7 @@
 
   .footer-link {
     font-size: 0.95rem;
-    font-family: globals.$gilroy-font;
+    font-family: globals.$zt-font;
     color: rgba(globals.$white, 0.9);
     text-decoration: none;
     transition: color 150ms ease;

@@ -20,7 +20,7 @@
   font-size: 0.85rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  font-family: globals.$dmmono-font;
+  font-family: globals.$dm-font;
   color: rgba(globals.$white, 0.65);
 }
 
@@ -68,7 +68,7 @@
 
   &::before {
     content: '>';
-    font-family: globals.$dmmono-font;
+    font-family: globals.$dm-font;
     color: globals.$accent;
     transform: translateY(-1px);
   }

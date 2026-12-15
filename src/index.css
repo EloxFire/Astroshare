@@ -8,17 +8,15 @@
 }
 
 @font-face {
-  font-family: 'Gilroy';
-  src: url('./fonts/Gilroy-Regular.ttf') format('truetype');
+  font-family: 'ZTNature';
+  src: url('/src//fonts/ZTNature-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
-  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Gilroy';
-  src: url('./fonts/Gilroy-Black.ttf') format('truetype');
-  font-weight: 900;
+  font-family: 'ZTNature';
+  src: url('/src/fonts/ZTNature-Bold.ttf') format('truetype');
+  font-weight: bold;
   font-style: normal;
-  font-display: swap;
 }
