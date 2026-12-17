@@ -1,0 +1,51 @@
+@use '../../variables';
+
+.values {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  h2 {
+    font-family: variables.$zt-font;
+    font-weight: 700;
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    max-width: 760px;
+    margin-bottom: 64px;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .value {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 2px solid variables.$white;
+
+    .value-num {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5vw, 6rem);
+      color: variables.$accent_light;
+    }
+
+    .value-title {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: rgba(variables.$white, 0.7);
+    }
+  }
+}

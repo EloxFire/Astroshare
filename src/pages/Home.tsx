@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { Landing }     from '../components/sections/home/Landing';
-import { Stats }       from '../components/sections/home/Stats';
-import { Features }    from '../components/sections/home/Features';
-import { SevunNova }   from '../components/sections/home/SevunNova';
-import { Reviews }     from '../components/sections/home/Reviews';
+import { TrustBar }    from '../components/sections/home/TrustBar';
+import { ToolsBento }  from '../components/sections/home/ToolsBento';
+import { Values }      from '../components/sections/home/Values';
+import { Community }   from '../components/sections/home/Community';
 import { DownloadCTA } from '../components/sections/home/DownloadCTA';
 
 const Home = () => {
@@ -19,10 +19,10 @@ const Home = () => {
   return (
     <div>
       <Landing />
-      <Stats />
-      <Features />
-      <SevunNova />
-      <Reviews />
+      <TrustBar />
+      <ToolsBento />
+      <Values />
+      <Community />
       <DownloadCTA />
     </div>
   );

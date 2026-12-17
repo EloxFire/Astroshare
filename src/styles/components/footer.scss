@@ -1,11 +1,15 @@
 @use '../globals.scss';
+@use '../variables';
 
 #footer {
-  padding: 48px 0 32px;
-  border-top: 1px solid rgba(globals.$white, globals.$border-opacity-default);
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
+  padding: 96px 0 48px;
+  border-top: 1px solid rgba(variables.$white, 0.18);
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
 
   .footer-top {
     display: grid;
@@ -34,18 +38,20 @@
   }
 
   .footer-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    font-family: globals.$zt-font;
-    color: globals.$white;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: variables.$dm-font;
+    font-weight: 500;
+    color: rgba(variables.$white, 0.6);
   }
 
   .footer-description {
     font-size: 0.95rem;
     line-height: 1.5;
-    font-family: globals.$zt-font;
+    font-family: variables.$dm-font;
     font-weight: 400;
-    color: rgba(globals.$white, 0.85);
+    color: rgba(variables.$white, 0.7);
 
     &.small {
       font-size: 0.85rem;
@@ -87,27 +93,27 @@
 
   .footer-link {
     font-size: 0.95rem;
-    font-family: globals.$zt-font;
-    color: rgba(globals.$white, 0.9);
+    font-family: variables.$dm-font;
+    color: variables.$white;
     text-decoration: none;
-    transition: color 150ms ease;
+    transition: opacity 150ms ease;
 
     &:hover {
-      color: globals.$white;
+      opacity: 0.75;
       text-decoration: underline;
     }
 
     &.accent {
-      color: globals.$accent;
+      color: variables.$accent_light;
 
       &:hover {
-        color: rgba(globals.$accent, 0.85);
+        opacity: 0.85;
       }
     }
   }
 
   .footer-logo {
-    width: 200px;
+    width: 180px;
   }
 
   .store-badges {
@@ -126,19 +132,31 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(globals.$white, globals.$border-opacity-default);
+    padding-top: 32px;
+    border-top: 1px solid rgba(variables.$white, 0.18);
+
+    .footer-description {
+      font-size: 0.8rem;
+      color: rgba(variables.$white, 0.5);
+    }
   }
 
   .legal-links {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
+
+    .footer-link {
+      font-size: 0.8rem;
+      color: rgba(variables.$white, 0.5);
+    }
   }
 }
 
 @media (max-width: 1024px) {
   #footer {
+    .footer-inner { gap: 48px; }
+
     .footer-top {
       grid-template-columns: 1fr;
       gap: 32px;
@@ -157,8 +175,9 @@
 
 @media (max-width: 640px) {
   #footer {
-    padding: 40px 0 28px;
-    gap: 32px;
+    padding: 56px 0 28px;
+
+    .footer-inner { gap: 32px; }
 
     .footer-columns {
       grid-template-columns: 1fr;

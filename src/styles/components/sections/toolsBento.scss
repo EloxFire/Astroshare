@@ -1,0 +1,324 @@
+@use '../../variables';
+
+.tools-bento {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  .bento-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(variables.$white, 0.18);
+
+    h2 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(2rem, 3.4vw, 3.1rem);
+    }
+
+    .accent-num { color: variables.$accent_light; }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      max-width: 620px;
+      color: rgba(variables.$white, 0.7);
+    }
+  }
+
+  // ── Bento grid ───────────────────────────────────────
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 300px;
+    gap: 24px;
+
+    @media screen and (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+
+      > * { grid-column: auto !important; grid-row: auto !important; }
+    }
+  }
+
+  .bento-card {
+    position: relative;
+    border-radius: variables.$radius-lg;
+    overflow: hidden;
+    background: variables.$primary;
+    color: variables.$white;
+
+    &:nth-child(1) { grid-column: span 7; grid-row: span 2; } // Planétarium
+    &:nth-child(2) { grid-column: span 5; } // Météo de l'espace
+    &:nth-child(3) { grid-column: span 5; } // Fiches objets
+    &:nth-child(n+4) { grid-column: span 4; } // Satellites, Planificateur, Lancements, Phénomènes, Viseur, Simulateur
+
+    @media screen and (max-width: 900px) {
+      height: 300px;
+    }
+
+    &.dark { background: #000; }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+
+      &.zoomed {
+        transform: scale(1.4);
+        transform-origin: 50% 45%;
+      }
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(variables.$primary, 0.35);
+    }
+
+    &.dark::after { background: rgba(variables.$primary, 0.15); }
+
+    .bento-credit {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+      z-index: 1;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .bento-text {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      box-sizing: border-box;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 12px;
+      max-width: 520px;
+
+      h3 {
+        font-family: variables.$zt-font;
+        font-weight: 700;
+        font-size: 1.6rem;
+      }
+
+      p {
+        font-family: variables.$dm-font;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: variables.$white;
+      }
+    }
+
+    &:nth-child(1) .bento-text h3 { font-size: 2.1rem; }
+
+    .bento-bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: variables.$dm-font;
+      font-size: 0.95rem;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: variables.$white;
+
+        svg { color: variables.$yellow_light; flex: none; }
+      }
+    }
+  }
+
+  // ── Small tool tiles ─────────────────────────────────
+  .bento-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .bento-tile {
+    border-radius: variables.$radius-md;
+    background: rgba(variables.$white, 0.08);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 180px;
+    box-sizing: border-box;
+
+    svg { color: variables.$accent_light; flex: none; }
+
+    .tile-text {
+      margin-top: auto;
+
+      h3 {
+        font-family: variables.$zt-font;
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+      }
+
+      p {
+        font-family: variables.$dm-font;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        color: rgba(variables.$white, 0.7);
+      }
+    }
+  }
+
+  // ── Count card + PRO card ────────────────────────────
+  .bento-highlight {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+
+    @media screen and (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(variables.$white, 0.4);
+  }
+
+  .count-card {
+    grid-column: span 8;
+    position: relative;
+    overflow: hidden;
+    background: variables.$accent;
+    color: variables.$white;
+    border-radius: variables.$radius-lg;
+    padding: 40px 64px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    min-height: 240px;
+    box-sizing: border-box;
+
+    @media screen and (max-width: 900px) { grid-column: span 1; padding: 32px; }
+
+    .ring { width: 380px; height: 380px; right: -100px; bottom: -200px; }
+
+    .count {
+      position: relative;
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(3.5rem, 9vw, 9rem);
+      line-height: 0.85;
+    }
+
+    .count-text {
+      position: relative;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .count-title {
+        font-family: variables.$zt-font;
+        font-weight: 700;
+        font-size: 1.6rem;
+      }
+
+      p {
+        font-family: variables.$dm-font;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: variables.$white;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .pro-card {
+    grid-column: span 4;
+    position: relative;
+    overflow: hidden;
+    background: variables.$primary;
+    color: variables.$white;
+    border-radius: variables.$radius-lg;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    box-shadow: inset 0 0 0 1.5px variables.$or_ambre;
+    text-decoration: none;
+    box-sizing: border-box;
+
+    @media screen and (max-width: 900px) { grid-column: span 1; }
+
+    .ring { width: 260px; height: 260px; right: -100px; top: -110px; border-color: rgba(variables.$or_ambre, 0.5); }
+
+    .pro-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      font-family: variables.$dm-font;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: variables.$or_ambre;
+      color: variables.$primary;
+    }
+
+    .pro-text {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .pro-title {
+        font-family: variables.$zt-font;
+        font-weight: 700;
+        font-size: 1.6rem;
+        line-height: 1.1;
+      }
+
+      p {
+        font-family: variables.$dm-font;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: variables.$white;
+        opacity: 0.85;
+      }
+    }
+
+    .pro-cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: variables.$dm-font;
+      svg { color: inherit; }
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: variables.$or_ambre;
+    }
+  }
+}

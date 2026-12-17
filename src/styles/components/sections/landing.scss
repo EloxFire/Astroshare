@@ -1,88 +1,326 @@
 @use '../../globals';
+@use '../../variables';
 
 .hero {
-  background-image:
-    linear-gradient(to right, rgba(globals.$primary,0.30) 25%, rgba(globals.$primary,0.30)),
-    url('/images/m64_ifn.jpeg');
-    background-size: cover;
-    background-position: center;
+  position: relative;
+  margin-top: -88px;
+  height: 860px;
+  overflow: hidden;
+  background: variables.$primary;
+  color: variables.$white;
+
+  @media screen and (max-width: 992px) {
+    margin-top: -76px;
+    height: 700px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(variables.$primary, 0.55);
+  }
+
+  .hero-inner {
+    position: relative;
+    height: 100%;
+    max-width: 1294px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
 
   .hero-text {
-    flex: 0 0 auto;
-    max-width: 520px;
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 96px;
+    max-width: 760px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-    padding-bottom: 40px;
+    gap: 32px;
 
-    @media (max-width: 992px) {
-      align-items: center;
-      max-width: 100%;
-      padding-bottom: 0;
+    h1 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 5.2vw, 6rem);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: variables.$white;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-weight: 400;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      max-width: 560px;
+      color: variables.$white;
+    }
+
+    @media screen and (max-width: 992px) {
+      bottom: 110px;
+      gap: 20px;
+
+      h1 { font-size: 2.6rem; }
+      p { font-size: 0.95rem; }
     }
   }
 
-  .hero-label {
-    font-family: globals.$dm-font;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: globals.$accent;
-  }
-
-  h1 {
-    font-family: globals.$zt-font;
-    font-size: 3.2rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    line-height: 1.08;
-    color: globals.$white;
-    margin: 0;
-
-    @media (max-width: 1200px) { font-size: 2.8rem; }
-    @media (max-width: 992px)  { font-size: 2.4rem; }
-  }
-
-  .hero-desc {
-    font-family: globals.$zt-font;
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: rgba(globals.$white, 0.65);
-    margin: 0;
-  }
-
-  .hero-note {
-    font-family: globals.$dm-font;
-    font-size: 0.68rem;
-    letter-spacing: 0.04em;
-    color: rgba(globals.$white, 0.3);
-  }
-
-  .hero-visual {
-    flex: 1;
+  .hero-stores {
     display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
-    min-height: clamp(460px, 62vh, 660px);
-    overflow: hidden;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
 
-    @media (max-width: 992px) {
-      min-height: unset;
-      justify-content: center;
-      width: 100%;
-    }
+    a { display: block; line-height: 0; }
 
     img {
-      max-height: clamp(420px, 60vh, 620px);
-      max-width: 100%;
-      object-fit: contain;
-      object-position: bottom;
+      height: 52px;
+      width: auto;
       display: block;
 
-      @media (max-width: 992px) {
-        max-height: 44vh;
+      @media screen and (max-width: 992px) {
+        height: 42px;
       }
     }
   }
+}
+
+// ── Floating interface cards ──────────────────────────
+// Sits right after the hero, pulled up to overlap its bottom edge.
+// Desktop: scattered, absolutely positioned over the photo.
+// Mobile: horizontal scroll strip overlapping the photo's bottom edge.
+.hero-cards-wrap {
+  position: relative;
+  max-width: 1294px;
+  margin: -860px auto 0;
+  padding: 0 24px;
+  height: 860px;
+  box-sizing: border-box;
+  pointer-events: none;
+
+  @media screen and (max-width: 992px) {
+    margin-top: -48px;
+    height: auto;
+    padding: 0 20px 4px;
+    pointer-events: auto;
+  }
+}
+
+.hero-cards {
+  display: contents;
+
+  @media screen and (max-width: 992px) {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+.hero-ring {
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(variables.$accent_light, 0.4);
+  right: 40px;
+  top: 160px;
+}
+
+.hero-card {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: variables.$radius-md;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: variables.$dm-font;
+  color: variables.$white;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+
+.card-value {
+  font-family: variables.$zt-font;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.05;
+
+  &.big { font-size: 40px; }
+}
+
+.card-sub {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.card-moon {
+  right: 300px;
+  top: 150px;
+  width: 330px;
+  padding: 24px;
+  background: variables.$primary;
+  box-shadow: inset 0 0 0 1.5px rgba(variables.$accent_light, 0.45);
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+
+  img { width: 96px; height: 96px; display: block; }
+  .card-value { color: variables.$yellow_light; }
+}
+
+.card-iss {
+  right: 24px;
+  top: 200px;
+  width: 270px;
+  padding: 22px 24px;
+  background: variables.$white;
+  color: variables.$primary;
+
+  * { color: inherit; }
+
+  .card-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    svg { color: variables.$accent; }
+    .card-label { color: rgba(variables.$primary, 0.7); }
+  }
+
+  .card-sub { color: rgba(variables.$primary, 0.7); }
+}
+
+.card-weather {
+  right: 150px;
+  top: 400px;
+  width: 320px;
+  padding: 24px;
+  background: variables.$yellow_light;
+  color: variables.$primary;
+  gap: 14px;
+
+  * { color: inherit; }
+  .card-label { color: rgba(variables.$primary, 0.75); }
+
+  .card-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    > div { display: flex; flex-direction: column; gap: 4px; }
+    .card-value { font-size: 24px; }
+  }
+
+  .card-gauge {
+    height: 8px;
+    border-radius: 999px;
+    background: variables.$white;
+  }
+
+  .card-gauge-fill {
+    width: 33%;
+    height: 8px;
+    border-radius: 999px;
+    background: variables.$accent;
+  }
+}
+
+.card-checklist {
+  right: 24px;
+  top: 610px;
+  width: 290px;
+  padding: 22px 24px;
+  background: variables.$accent_light;
+  color: variables.$primary;
+  gap: 12px;
+
+  * { color: inherit; }
+  .card-label { color: rgba(variables.$primary, 0.75); }
+}
+
+.card-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+
+  .check-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: variables.$accent;
+    flex: none;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 3px;
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid variables.$white;
+      border-bottom: 2px solid variables.$white;
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+.card-count {
+  right: 340px;
+  top: 640px;
+  width: 170px;
+  padding: 20px 22px;
+  background: variables.$accent;
+  color: variables.$white;
+  gap: 4px;
+
+  .count-value {
+    font-family: variables.$zt-font;
+    font-weight: 700;
+    font-size: 48px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .hero-ring,
+  .card-count {
+    display: none;
+  }
+
+  .hero-card {
+    position: static;
+    flex: none;
+  }
+
+  .card-moon { width: 250px; padding: 18px; gap: 14px; grid-template-columns: 64px minmax(0, 1fr);
+    img { width: 64px; height: 64px; }
+    .card-value { font-size: 20px; }
+  }
+  .card-iss { width: 190px; padding: 18px; .card-value.big { font-size: 32px; } }
+  .card-weather { width: 210px; padding: 18px; }
+  .card-checklist { width: 200px; padding: 18px; }
 }

@@ -1,0 +1,35 @@
+@use '../../variables';
+
+.trust-bar {
+  padding-top: 40px;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 32px;
+    border-bottom: 1px solid rgba(variables.$white, 0.18);
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: variables.$dm-font;
+    font-size: 1rem;
+    color: variables.$white;
+
+    svg { color: variables.$accent_light; flex: none; }
+  }
+
+  @media screen and (max-width: 640px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: grid;
+      gap: 16px;
+    }
+  }
+}

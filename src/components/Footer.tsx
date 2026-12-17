@@ -6,6 +6,7 @@ const Footer = () => {
 
   return (
     <footer id="footer" className="site-footer">
+      <div className="page-container footer-inner">
       <div className="footer-top">
         <div className="footer-brand">
           <img
@@ -84,10 +85,10 @@ const Footer = () => {
             </p>
             <div className="store-badges">
               <a href={routes.playstore.path} className="store-link" aria-label="Télécharger sur Google Play" target="_blank" rel="noopener noreferrer">
-                <img className="store-badge" src="/images/google-play-badge.png" alt="Télécharger sur Google Play" />
+                <img className="store-badge" src="/images/badges/google-play-badge-dark.png" alt="Télécharger sur Google Play" />
               </a>
               <a href={routes.appstore.path} className="store-link" aria-label="Télécharger sur l'App Store" target="_blank" rel="noopener noreferrer">
-                <img className="store-badge" src="/images/app-store-badge.png" alt="Télécharger sur l'App Store" />
+                <img className="store-badge" src="/images/badges/app-store-badge-dark.svg" alt="Télécharger sur l'App Store" />
               </a>
             </div>
           </div>
@@ -103,6 +104,7 @@ const Footer = () => {
           <a className="footer-link" href={routes.privacy.path}>{routes.privacy.label}</a>
           <a className="footer-link" href={routes.legalNotice.path}>{routes.legalNotice.label}</a>
         </div>
+      </div>
       </div>
     </footer>
   );
