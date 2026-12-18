@@ -18,10 +18,10 @@ export const Landing = () => (
             Moins de temps à préparer, plus de temps à observer.
           </p>
           <div className="hero-stores">
-            <a href="#" aria-label="Télécharger dans l'App Store">
+            <a href="https://apps.apple.com/th/app/astroshare/id6737229342" target='_blank' rel="noopener noreferrer" aria-label="Télécharger dans l'App Store">
               <img src="/images/badges/app-store-badge-dark.svg" alt="Télécharger dans l'App Store" />
             </a>
-            <a href="#" aria-label="Disponible sur Google Play">
+            <a href="https://play.google.com/store/apps/details?id=fr.eavagliano.astroshare&hl=en-US&pli=1" target='_blank' rel="noopener noreferrer" aria-label="Disponible sur Google Play">
               <img src="/images/badges/google-play-badge-dark.png" alt="Disponible sur Google Play" />
             </a>
           </div>

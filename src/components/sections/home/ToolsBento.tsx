@@ -106,7 +106,7 @@ export const ToolsBento = () => (
           <span className="bento-credit">Éclipse du 12 août · Enzo Avagliano</span>
           <div className="bento-text">
             <h3>Phénomènes à venir</h3>
-            <p>Passages, éclipses, conjonctions : ne ratez plus rien.</p>
+            <p>Transits, éclipses, conjonctions : ne ratez plus rien.</p>
           </div>
         </article>
 
@@ -146,7 +146,7 @@ export const ToolsBento = () => (
           <div className="ring" aria-hidden="true" />
           <span className="count">+10</span>
           <div className="count-text">
-            <span className="count-title">outils à découvrir</span>
+            <span className="count-title">autres outils à découvrir</span>
             <p>22 outils au total, tous réunis dans une seule app.</p>
           </div>
         </div>
