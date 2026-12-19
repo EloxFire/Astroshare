@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { routes } from '../../helpers/routes'
+import { ChevronDown } from 'lucide-react'
 import '../../styles/components/buttons/downloadDropdown.scss'
 
 const STORES = [
@@ -45,13 +46,11 @@ export const DownloadDropdown = ({ label, variant = 'primary', className }: Down
         aria-haspopup="listbox"
       >
         {label}
-        <svg
+        <ChevronDown
           className={`dd-chevron${open ? ' open' : ''}`}
-          width="12" height="12" viewBox="0 0 12 12"
-          fill="none" aria-hidden="true"
-        >
-          <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
+          size={14}
+          aria-hidden="true"
+        />
       </button>
 
       {open && (
