@@ -1,6 +1,7 @@
 import { routes } from '../helpers/routes';
 import '../styles/components/navbar.scss';
 import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
 	const [isOpen, setIsOpen] = useState(false);
@@ -42,16 +43,9 @@ const Navbar = () => {
 					onClick={() => setIsOpen(v => !v)}
 				>
 					{isOpen ? (
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-							<path d="M18 6 6 18" />
-							<path d="m6 6 12 12" />
-						</svg>
+						<X size={20} aria-hidden="true" />
 					) : (
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-							<path d="M4 12h16" />
-							<path d="M4 6h16" />
-							<path d="M4 18h16" />
-						</svg>
+						<Menu size={20} aria-hidden="true" />
 					)}
 				</button>
 			</div>

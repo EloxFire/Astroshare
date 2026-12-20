@@ -1,38 +1,27 @@
 import '../../../styles/components/sections/toolsBento.scss'
 import { routes } from '../../../helpers/routes'
-
-const Check = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5" />
-  </svg>
-)
-
-const Arrow = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-  </svg>
-)
+import { Check, ArrowRight, ListChecks, Box, BookOpen, Image } from 'lucide-react'
 
 const SMALL_TOOLS = [
   {
     title: 'Checklists',
     desc: "Rien d'oublié avant de partir.",
-    icon: <><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></>,
+    Icon: ListChecks,
   },
   {
     title: 'Modèles 3D',
     desc: 'Planètes et engins à manipuler.',
-    icon: <><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></>,
+    Icon: Box,
   },
   {
     title: 'Glossaire',
     desc: 'Le vocabulaire du ciel, expliqué.',
-    icon: <path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />,
+    Icon: BookOpen,
   },
   {
     title: 'Image du jour NASA',
     desc: 'Une photo et son histoire, chaque jour.',
-    icon: <><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></>,
+    Icon: Image,
   },
 ]
 
@@ -60,8 +49,8 @@ export const ToolsBento = () => (
           <div className="bento-text">
             <h3>Météo de l'espace</h3>
             <ul className="bento-bullets">
-              <li><Check />Prévisions d'aurores</li>
-              <li><Check />Activité de notre étoile en direct</li>
+              <li><Check size={18} aria-hidden="true" />Prévisions d'aurores</li>
+              <li><Check size={18} aria-hidden="true" />Activité de notre étoile en direct</li>
             </ul>
           </div>
         </article>
@@ -106,7 +95,7 @@ export const ToolsBento = () => (
           <span className="bento-credit">Éclipse du 12 août · Enzo Avagliano</span>
           <div className="bento-text">
             <h3>Phénomènes à venir</h3>
-            <p>Passages, éclipses, conjonctions : ne ratez plus rien.</p>
+            <p>Transits, éclipses, conjonctions : ne ratez plus rien.</p>
           </div>
         </article>
 
@@ -130,9 +119,7 @@ export const ToolsBento = () => (
       <div className="bento-tiles">
         {SMALL_TOOLS.map(t => (
           <div key={t.title} className="bento-tile">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              {t.icon}
-            </svg>
+            <t.Icon size={28} strokeWidth={1.75} aria-hidden="true" />
             <div className="tile-text">
               <h3>{t.title}</h3>
               <p>{t.desc}</p>
@@ -146,7 +133,7 @@ export const ToolsBento = () => (
           <div className="ring" aria-hidden="true" />
           <span className="count">+10</span>
           <div className="count-text">
-            <span className="count-title">outils à découvrir</span>
+            <span className="count-title">autres outils à découvrir</span>
             <p>22 outils au total, tous réunis dans une seule app.</p>
           </div>
         </div>
@@ -158,7 +145,7 @@ export const ToolsBento = () => (
             <span className="pro-title">Encore plus de données</span>
             <p>Certains outils s'enrichissent pour aller plus loin. 3,99&nbsp;€/mois ou 29,99&nbsp;€/an, sans engagement.</p>
           </div>
-          <span className="pro-cta">Découvrir PRO <Arrow /></span>
+          <span className="pro-cta">Découvrir PRO <ArrowRight size={18} aria-hidden="true" /></span>
         </a>
       </div>
 

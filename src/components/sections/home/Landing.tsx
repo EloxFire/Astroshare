@@ -1,4 +1,5 @@
 import '../../../styles/components/sections/landing.scss'
+import { Orbit } from 'lucide-react'
 
 export const Landing = () => (
   <>
@@ -18,10 +19,10 @@ export const Landing = () => (
             Moins de temps à préparer, plus de temps à observer.
           </p>
           <div className="hero-stores">
-            <a href="#" aria-label="Télécharger dans l'App Store">
+            <a href="https://apps.apple.com/th/app/astroshare/id6737229342" target='_blank' rel="noopener noreferrer" aria-label="Télécharger dans l'App Store">
               <img src="/images/badges/app-store-badge-dark.svg" alt="Télécharger dans l'App Store" />
             </a>
-            <a href="#" aria-label="Disponible sur Google Play">
+            <a href="https://play.google.com/store/apps/details?id=fr.eavagliano.astroshare&hl=en-US&pli=1" target='_blank' rel="noopener noreferrer" aria-label="Disponible sur Google Play">
               <img src="/images/badges/google-play-badge-dark.png" alt="Disponible sur Google Play" />
             </a>
           </div>
@@ -45,7 +46,7 @@ export const Landing = () => (
         <div className="hero-card card-iss">
           <div className="card-row">
             <span className="card-label">Prochain passage ISS</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><path d="M10.4 21.9a10 10 0 0 0 9.941-15.416" /><path d="M13.5 2.1a10 10 0 0 0-9.841 15.416" /></svg>
+            <Orbit size={18} />
           </div>
           <span className="card-value big">21:42</span>
           <span className="card-sub">Visible 4 min · NO → E</span>
