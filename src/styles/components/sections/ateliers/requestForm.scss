@@ -1,0 +1,123 @@
+@use '../../../variables';
+
+.request-form {
+  padding: 160px 0 160px;
+
+  @media screen and (max-width: 992px) {
+    padding: 96px 0;
+  }
+
+  .form-card {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    background-color: variables.$off_white;
+    border-radius: variables.$radius-lg;
+    padding: 64px;
+    box-sizing: border-box;
+    color: variables.$primary;
+
+    * { color: inherit; }
+
+    @media screen and (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 32px;
+    }
+  }
+
+  .form-intro {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media screen and (max-width: 900px) { grid-column: 1; }
+
+    h2 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin: 0;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 1rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .location-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: variables.$dm-font;
+      font-size: 0.9rem;
+      margin-top: 24px;
+
+      svg { flex-shrink: 0; }
+    }
+  }
+
+  form {
+    grid-column: 7 / span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media screen and (max-width: 900px) { grid-column: 1; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+
+      @media screen and (max-width: 560px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      label {
+        font-family: variables.$dm-font;
+        font-size: 0.8rem;
+      }
+
+      input, select, textarea {
+        font-family: variables.$dm-font;
+        font-size: 0.95rem;
+        padding: 14px 16px;
+        border-radius: variables.$radius-sm;
+        border: none;
+        box-shadow: inset 0 0 0 1.5px variables.$primary;
+        background-color: variables.$white;
+        color: variables.$primary;
+        box-sizing: border-box;
+
+        &::placeholder { color: rgba(variables.$primary, 0.45); }
+      }
+
+      textarea { resize: vertical; }
+    }
+
+    button {
+      align-self: flex-start;
+      font-family: variables.$dm-font;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 999px;
+      background-color: variables.$accent;
+      color: variables.$white;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+
+      &:hover { opacity: 0.85; }
+    }
+  }
+}

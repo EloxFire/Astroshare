@@ -1,0 +1,165 @@
+@use '../../../variables';
+
+.ateliers-activities {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  .activities-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(variables.$white, 0.18);
+
+    h2 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin: 0;
+    }
+
+    span {
+      font-family: variables.$dm-font;
+      font-size: 0.95rem;
+      color: rgba(variables.$white, 0.7);
+    }
+  }
+
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 280px;
+    gap: 24px;
+
+    @media screen and (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: auto;
+    }
+  }
+
+  .activity-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: variables.$radius-lg;
+    padding: 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .card-num {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 2.6rem;
+    }
+
+    .card-text {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      h3 {
+        font-family: variables.$zt-font;
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin: 0;
+      }
+
+      p {
+        font-family: variables.$dm-font;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin: 0;
+      }
+    }
+  }
+
+  .card-slideshow {
+    grid-column: span 5;
+    grid-row: span 2;
+    background-color: variables.$accent_light;
+    color: variables.$primary;
+
+    * { color: inherit; }
+
+    @media screen and (max-width: 900px) { grid-column: 1; grid-row: auto; }
+
+    .card-num { color: variables.$accent; }
+
+    img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: variables.$radius-md;
+      display: block;
+    }
+  }
+
+  .card-craft {
+    grid-column: span 7;
+    background-color: variables.$yellow_light;
+    color: variables.$primary;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 32px;
+
+    * { color: inherit; }
+
+    @media screen and (max-width: 900px) { grid-column: 1; flex-direction: column; align-items: stretch; }
+
+    .card-num { color: variables.$white; }
+
+    .card-text { flex: 1; }
+
+    img {
+      width: 240px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: variables.$radius-md;
+      display: block;
+      flex-shrink: 0;
+
+      @media screen and (max-width: 900px) { width: 100%; height: 200px; }
+    }
+  }
+
+  .card-observation {
+    grid-column: span 7;
+    background-color: variables.$primary;
+    color: variables.$white;
+
+    @media screen and (max-width: 900px) { grid-column: 1; }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(variables.$primary, 0.35);
+    }
+
+    .card-num, .card-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-num { color: variables.$accent_light; }
+
+    .card-text {
+      margin-left: auto;
+      max-width: 460px;
+    }
+  }
+}

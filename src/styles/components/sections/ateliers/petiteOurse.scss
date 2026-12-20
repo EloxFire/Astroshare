@@ -1,0 +1,144 @@
+@use '../../../variables';
+
+.petite-ourse {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  .ourse-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+
+    @media screen and (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .ourse-main {
+    grid-column: span 7;
+    background-color: rgba(variables.$white, 0.05);
+    border-radius: variables.$radius-lg;
+    padding: 48px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media screen and (max-width: 900px) { grid-column: 1; padding: 32px; }
+
+    h2 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin: 0;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: rgba(variables.$white, 0.8);
+      margin: 0;
+    }
+  }
+
+  .ourse-logos {
+    display: flex;
+    gap: 12px;
+
+    .logo-placeholder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 130px;
+      height: 56px;
+      padding: 0 20px;
+      border-radius: variables.$radius-sm;
+      background-color: variables.$white;
+      color: variables.$gris_lavande;
+      font-family: variables.$dm-font;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  }
+
+  .ourse-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: variables.$dm-font;
+      font-size: 0.9rem;
+      color: rgba(variables.$white, 0.85);
+
+      svg { flex-shrink: 0; color: variables.$accent_light; }
+    }
+  }
+
+  .ourse-side {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media screen and (max-width: 900px) { grid-column: 1; }
+  }
+
+  .side-card {
+    border-radius: variables.$radius-lg;
+    padding: 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .section-label { color: inherit; opacity: 0.7; }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    a {
+      font-family: variables.$dm-font;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      align-self: flex-start;
+    }
+  }
+
+  .card-age {
+    background-color: variables.$yellow_light;
+    color: variables.$primary;
+
+    * { color: inherit; }
+
+    .age-stat {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 3rem;
+
+      small {
+        font-family: variables.$dm-font;
+        font-weight: 400;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .card-afa {
+    background-color: rgba(variables.$white, 0.05);
+    color: variables.$white;
+
+    a { color: variables.$accent_light; }
+  }
+}

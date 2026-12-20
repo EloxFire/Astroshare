@@ -1,0 +1,48 @@
+@use '../../../variables';
+
+.ateliers-features {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  h2 {
+    font-family: variables.$zt-font;
+    font-weight: 700;
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    max-width: 760px;
+    margin: 0 0 48px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(variables.$white, 0.3);
+    color: variables.$accent_light;
+
+    h3 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: variables.$white;
+      margin: 0;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: rgba(variables.$white, 0.7);
+      margin: 0;
+    }
+  }
+}

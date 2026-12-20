@@ -1,0 +1,80 @@
+@use '../../../variables';
+
+.how-it-works {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+
+    @media screen and (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  h2 {
+    grid-column: span 4;
+    font-family: variables.$zt-font;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.05;
+    margin: 0;
+
+    @media screen and (max-width: 900px) { grid-column: 1; }
+  }
+
+  .steps {
+    grid-column: 6 / span 7;
+    display: flex;
+    flex-direction: column;
+
+    @media screen and (max-width: 900px) { grid-column: 1; }
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 0;
+    border-top: 1px solid rgba(variables.$white, 0.18);
+
+    @media screen and (max-width: 640px) {
+      grid-template-columns: 60px minmax(0, 1fr);
+    }
+
+    .step-num {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 3.4rem;
+      color: variables.$accent_light;
+
+      @media screen and (max-width: 640px) { font-size: 2.2rem; }
+    }
+
+    .step-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+
+      .step-title {
+        font-family: variables.$zt-font;
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      p {
+        font-family: variables.$dm-font;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: rgba(variables.$white, 0.7);
+        margin: 0;
+      }
+    }
+  }
+}
