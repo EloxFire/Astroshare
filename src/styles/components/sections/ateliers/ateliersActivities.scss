@@ -85,15 +85,23 @@
     grid-row: span 2;
     background-color: variables.$accent_light;
     color: variables.$primary;
-    padding: 40px 0;
+    padding: 0 0 40px;
+    justify-content: flex-start;
 
     * { color: inherit; }
 
     @media screen and (max-width: 900px) { grid-column: 1; grid-row: auto; }
 
-    .card-num { color: variables.$accent; margin: 0 40px; }
+    .card-num {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 1;
+      color: variables.$accent;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
 
-    .card-text { margin: 0 40px; }
+    .card-text { margin: 24px 40px 0; }
 
     img {
       width: 100%;
@@ -131,6 +139,7 @@
 
     img {
       width: 240px;
+      height: 100%;
       object-fit: cover;
       display: block;
       flex-shrink: 0;
