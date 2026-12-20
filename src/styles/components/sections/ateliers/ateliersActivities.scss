@@ -85,18 +85,20 @@
     grid-row: span 2;
     background-color: variables.$accent_light;
     color: variables.$primary;
+    padding: 40px 0;
 
     * { color: inherit; }
 
     @media screen and (max-width: 900px) { grid-column: 1; grid-row: auto; }
 
-    .card-num { color: variables.$accent; }
+    .card-num { color: variables.$accent; margin: 0 40px; }
+
+    .card-text { margin: 0 40px; }
 
     img {
       width: 100%;
       height: 250px;
       object-fit: cover;
-      border-radius: variables.$radius-md;
       display: block;
     }
   }
@@ -106,26 +108,42 @@
     background-color: variables.$yellow_light;
     color: variables.$primary;
     flex-direction: row;
-    align-items: flex-end;
+    align-items: stretch;
     gap: 32px;
+    padding: 40px 0 40px 40px;
 
     * { color: inherit; }
 
-    @media screen and (max-width: 900px) { grid-column: 1; flex-direction: column; align-items: stretch; }
+    @media screen and (max-width: 900px) {
+      grid-column: 1;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 40px 0 0;
+    }
 
     .card-num { color: variables.$white; }
 
-    .card-text { flex: 1; }
+    .card-text {
+      flex: 1;
+
+      @media screen and (max-width: 900px) { padding: 0 40px 24px; }
+    }
 
     img {
       width: 240px;
-      height: 200px;
       object-fit: cover;
-      border-radius: variables.$radius-md;
       display: block;
       flex-shrink: 0;
+      border-top-right-radius: variables.$radius-lg;
+      border-bottom-right-radius: variables.$radius-lg;
 
-      @media screen and (max-width: 900px) { width: 100%; height: 200px; }
+      @media screen and (max-width: 900px) {
+        width: 100%;
+        height: 200px;
+        border-radius: 0;
+        border-bottom-left-radius: variables.$radius-lg;
+        border-bottom-right-radius: variables.$radius-lg;
+      }
     }
   }
 
