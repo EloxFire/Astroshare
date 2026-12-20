@@ -105,7 +105,7 @@
 
     img {
       width: 100%;
-      height: 250px;
+      height: 350px;
       object-fit: cover;
       display: block;
     }
@@ -118,7 +118,7 @@
     flex-direction: row;
     align-items: stretch;
     gap: 32px;
-    padding: 40px 0 40px 40px;
+    padding: 0px 0 0px 40px;
 
     * { color: inherit; }
 
@@ -129,16 +129,17 @@
       padding: 40px 0 0;
     }
 
-    .card-num { color: variables.$white; }
+    .card-num { color: variables.$primary; }
 
     .card-text {
       flex: 1;
+      padding: 40px 0 40px 0;
 
       @media screen and (max-width: 900px) { padding: 0 40px 24px; }
     }
 
     img {
-      width: 240px;
+      width: 340px;
       height: 100%;
       object-fit: cover;
       display: block;
@@ -185,7 +186,6 @@
     .card-num { color: variables.$accent_light; }
 
     .card-text {
-      margin-left: auto;
       max-width: 460px;
     }
   }
