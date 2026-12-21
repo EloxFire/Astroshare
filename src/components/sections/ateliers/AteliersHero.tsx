@@ -11,7 +11,7 @@ export const AteliersHero = () => (
     <div className="page-container">
       <div className="hero-grid">
         <div className="hero-text">
-          <span className="badge-pill">Écoles · Collèges · Structures</span>
+          {/* <span className="badge-pill">Écoles · Collèges · Structures</span> */}
           <h1>Ateliers scolaires</h1>
           <p>
             Faire découvrir le ciel aux élèves, partout en région PACA, avec un animateur
