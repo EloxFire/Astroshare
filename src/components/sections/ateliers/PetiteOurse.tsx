@@ -12,8 +12,8 @@ export const PetiteOurse = () => (
       <div className="ourse-grid">
         <div className="ourse-main">
           <div className="ourse-logos">
-            <span className="logo-placeholder">Logo AFA</span>
-            <span className="logo-placeholder">Logo Petite Ourse</span>
+            <img src="/images/logos/afa-white.svg" alt="Logo de l'Association française d'astronomie" className="logo-afa" />
+            <img src="/images/logos/petite-ourse.png" alt="Logo du stage Petite Ourse" className="logo-petite-ourse" />
           </div>
           <span className="section-label">Stage labellisé AFA</span>
           <h2>Le stage Petite Ourse</h2>

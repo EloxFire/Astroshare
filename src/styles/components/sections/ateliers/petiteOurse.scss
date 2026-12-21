@@ -10,6 +10,7 @@
   .ourse-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: stretch;
     gap: 24px;
 
     @media screen and (max-width: 900px) {
@@ -47,21 +48,19 @@
 
   .ourse-logos {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 20px;
 
-    .logo-placeholder {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 130px;
-      height: 56px;
-      padding: 0 20px;
-      border-radius: variables.$radius-sm;
-      background-color: variables.$white;
-      color: variables.$gris_lavande;
-      font-family: variables.$dm-font;
-      font-size: 0.8rem;
-      text-align: center;
+    .logo-afa {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-petite-ourse {
+      height: 64px;
+      width: auto;
+      display: block;
     }
   }
 
@@ -92,6 +91,7 @@
   }
 
   .side-card {
+    flex: 1;
     border-radius: variables.$radius-lg;
     padding: 32px;
     box-sizing: border-box;
