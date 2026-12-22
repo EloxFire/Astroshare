@@ -45,10 +45,17 @@
 
     > img {
       width: 100%;
-      height: auto;
+      height: 200px;
+      object-fit: cover;
+      object-position: 50% 25%;
       border-radius: variables.$radius-md;
       display: block;
       margin-bottom: 24px;
+
+      @media screen and (max-width: 640px) {
+        height: auto;
+        object-fit: initial;
+      }
     }
   }
 
