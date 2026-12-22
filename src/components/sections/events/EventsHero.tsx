@@ -5,7 +5,7 @@ export const EventsHero = () => (
     <div className="page-container">
       <div className="hero-grid">
         <div className="hero-text">
-          <span className="badge-pill">Billetterie</span>
+          {/* <span className="badge-pill">Billetterie</span> */}
           <h1>Évènements</h1>
           <p>
             Des soirées sous les étoiles en région PACA, ouvertes à tous. Réservez en ligne,
@@ -23,13 +23,13 @@ export const EventsHero = () => (
             alt="Un télescope installé sous un ciel étoilé à la tombée de la nuit"
           />
           <div className="hero-overlay" aria-hidden="true" />
-          <div className="hero-onair">
+          {/* <div className="hero-onair">
             <img src="/images/events/poster-decouverte-ciel.jpg" alt="" aria-hidden="true" />
             <div className="onair-text">
               <span className="onair-label">À l'affiche</span>
               <span className="onair-title">Soirée découverte du ciel</span>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

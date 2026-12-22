@@ -13,7 +13,7 @@ export const EventsFormats = () => (
           <img src="/images/events/poster-decouverte-ciel.jpg" alt="Affiche de la Soirée découverte du ciel : la galaxie M51 et le logo Astroshare" />
           <div className="format-text">
             <div className="format-tags">
-              <span className="tag tag-yellow">En billetterie</span>
+              {/* <span className="tag tag-yellow">En billetterie</span> */}
               <span className="tag tag-lavande">Tout public</span>
             </div>
             <h3>Soirée découverte du ciel</h3>
