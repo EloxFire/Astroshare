@@ -1,10 +1,5 @@
+import { Check } from 'lucide-react'
 import '../../../styles/components/sections/ateliers/ateliersHero.scss'
-
-const Check = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5" />
-  </svg>
-)
 
 export const AteliersHero = () => (
   <section className="ateliers-hero">
@@ -33,8 +28,8 @@ export const AteliersHero = () => (
             />
           </div>
           <div className="hero-checklist">
-            <div className="check-row"><Check /> Animateur professionnel en astronomie certifié</div>
-            <div className="check-row"><Check /> Agréé « Petite Ourse » par l'AFA</div>
+            <div className="check-row"><Check size={20} /> Animateur professionnel en astronomie certifié</div>
+            <div className="check-row"><Check size={20} /> Agréé « Petite Ourse » par l'AFA</div>
           </div>
         </div>
       </div>
