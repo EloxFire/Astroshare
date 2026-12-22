@@ -1,0 +1,52 @@
+@use '../../../variables';
+
+.events-how {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  h2 {
+    font-family: variables.$zt-font;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin: 0 0 40px;
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .how-step {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 2px solid variables.$white;
+
+    .step-num {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5vw, 5rem);
+      color: variables.$accent_light;
+    }
+
+    .step-title {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(variables.$white, 0.7);
+      margin: 0;
+    }
+  }
+}

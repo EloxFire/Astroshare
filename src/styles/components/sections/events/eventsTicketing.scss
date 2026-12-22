@@ -1,0 +1,100 @@
+@use '../../../variables';
+
+.events-ticketing {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  .ticketing-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(variables.$white, 0.18);
+
+    h2 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin: 0;
+    }
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: variables.$dm-font;
+      font-size: 0.9rem;
+      color: rgba(variables.$white, 0.7);
+    }
+  }
+
+  .ticketing-card {
+    border-radius: variables.$radius-lg;
+    background-color: variables.$off_white;
+    color: variables.$primary;
+    padding: 24px;
+    box-sizing: border-box;
+
+    & * { color: inherit; }
+
+    > img {
+      width: 100%;
+      height: auto;
+      border-radius: variables.$radius-md;
+      display: block;
+      margin-bottom: 24px;
+    }
+  }
+
+  .ticketing-widget {
+    min-height: 480px;
+    border-radius: variables.$radius-md;
+    border: 2px dashed rgba(variables.$accent, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 48px;
+    box-sizing: border-box;
+
+    .widget-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: variables.$radius-sm;
+      background-color: variables.$accent_light;
+      color: variables.$accent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .widget-title {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 1.7rem;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      max-width: 480px;
+      color: rgba(variables.$primary, 0.7);
+      margin: 0;
+    }
+
+    .widget-note {
+      font-family: variables.$dm-font;
+      font-size: 0.8rem;
+      color: rgba(variables.$primary, 0.55);
+    }
+  }
+}

@@ -1,0 +1,61 @@
+@use '../../../variables';
+
+.events-practical {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  h2 {
+    font-family: variables.$zt-font;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin: 0 0 40px;
+  }
+
+  .practical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .practical-card {
+    border-radius: variables.$radius-lg;
+    padding: 32px;
+    box-sizing: border-box;
+    color: variables.$primary;
+
+    & * { color: inherit; }
+
+    .practical-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: variables.$radius-sm;
+      background-color: rgba(variables.$white, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 1.7rem;
+      margin: 0 0 12px;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin: 0;
+      opacity: 0.75;
+    }
+
+    &.variant-lavande { background-color: variables.$accent_light; }
+    &.variant-yellow { background-color: variables.$yellow_light; }
+    &.variant-off-white { background-color: variables.$off_white; }
+  }
+}

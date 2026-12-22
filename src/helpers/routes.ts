@@ -13,6 +13,14 @@ export const routes = {
     navbarVisible: false,
     sections: {}
   },
+  events: {
+    path: '/evenements',
+    label: 'Évènements',
+    navbarVisible: true,
+    sections: {
+      billetterie: '/evenements#billetterie',
+    }
+  },
   pricing: {
     path: '/tarifs',
     label: 'Tarifs',

@@ -3,6 +3,7 @@ import Home from "./pages/Home.tsx";
 import {routes} from "./helpers/routes.ts";
 import Navbar from "./components/Navbar.tsx";
 import About from "./pages/About.tsx";
+import Events from "./pages/Events.tsx";
 import Pricing from "./pages/Pricing.tsx";
 import SchoolWorkshops from "./pages/SchoolWorkshops.tsx";
 import Footer from "./components/Footer.tsx";
@@ -19,6 +20,7 @@ function App() {
       <Routes>
         <Route index element={<Home/>} path={routes.home.path} />
         <Route element={<About/>} path={routes.about.path} />
+        <Route element={<Events/>} path={routes.events.path} />
         <Route element={<Pricing/>} path={routes.pricing.path} />
         <Route element={<SchoolWorkshops/>} path={routes.school_workshops.path} />
         {/* <Route element={<Contact/>} path={routes.contact.path} /> */}

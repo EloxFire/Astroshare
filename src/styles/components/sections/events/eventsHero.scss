@@ -1,0 +1,171 @@
+@use '../../../variables';
+
+.events-hero {
+  padding-top: 48px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 24px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: center;
+
+    @media screen and (max-width: 992px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .hero-text {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px 0;
+
+    @media screen and (max-width: 992px) {
+      grid-column: 1;
+      gap: 24px;
+    }
+
+    .badge-pill {
+      align-self: flex-start;
+      font-family: variables.$dm-font;
+      font-size: 0.8rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background-color: rgba(variables.$white, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(variables.$white, 0.2);
+    }
+
+    h1 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      line-height: 0.95;
+      margin: 0;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      max-width: 540px;
+      color: rgba(variables.$white, 0.85);
+      margin: 0;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    a {
+      font-family: variables.$dm-font;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 16px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+
+      &:hover { opacity: 0.85; }
+    }
+
+    .btn-primary {
+      background-color: variables.$accent;
+      color: variables.$white;
+    }
+  }
+
+  .hero-media {
+    grid-column: span 6;
+    position: relative;
+    min-height: 560px;
+    border-radius: variables.$radius-lg;
+    overflow: hidden;
+    background-color: variables.$primary;
+    color: variables.$white;
+
+    @media screen and (max-width: 992px) {
+      grid-column: 1;
+      min-height: 420px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(variables.$primary, 0.2);
+  }
+
+  .hero-onair {
+    position: absolute;
+    left: 32px;
+    bottom: 32px;
+    right: 32px;
+    padding: 12px 22px 12px 12px;
+    border-radius: variables.$radius-md;
+    background-color: variables.$primary;
+    box-shadow: inset 0 0 0 1.5px rgba(variables.$accent_light, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    @media screen and (max-width: 560px) {
+      left: 16px;
+      bottom: 16px;
+      right: 16px;
+    }
+
+    img {
+      width: 72px;
+      height: 72px;
+      border-radius: variables.$radius-sm;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .onair-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .onair-label {
+      font-family: variables.$dm-font;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: variables.$accent_light;
+    }
+
+    .onair-title {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 1.4rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      @media screen and (max-width: 560px) {
+        font-size: 1.1rem;
+      }
+    }
+  }
+}

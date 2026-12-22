@@ -1,0 +1,128 @@
+@use '../../../variables';
+
+.events-formats {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  .formats-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(variables.$white, 0.18);
+
+    h2 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin: 0;
+    }
+
+    span {
+      font-family: variables.$dm-font;
+      font-size: 0.95rem;
+      color: rgba(variables.$white, 0.7);
+    }
+  }
+
+  .formats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+
+    @media screen and (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .format-card {
+    border-radius: variables.$radius-lg;
+    box-shadow: inset 0 0 0 1px rgba(variables.$accent_light, 0.2);
+    padding: 24px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+
+    @media screen and (max-width: 640px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    > img, .format-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: variables.$radius-md;
+      display: block;
+    }
+
+    .format-thumb {
+      position: relative;
+      overflow: hidden;
+      background-color: black;
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .format-credit {
+        position: absolute;
+        right: 16px;
+        bottom: 14px;
+        font-size: 11px;
+        color: rgba(variables.$white, 0.8);
+      }
+    }
+  }
+
+  .format-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .format-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      .tag {
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-family: variables.$dm-font;
+        font-size: 0.8rem;
+        color: variables.$primary;
+      }
+
+      .tag-yellow { background-color: variables.$yellow_light; }
+      .tag-lavande { background-color: variables.$accent_light; }
+      .tag-soft { background-color: rgba(variables.$white, 0.1); color: variables.$white; }
+    }
+
+    h3 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 1.8rem;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: rgba(variables.$white, 0.8);
+      margin: 0;
+    }
+  }
+}
