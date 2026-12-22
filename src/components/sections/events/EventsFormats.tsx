@@ -1,6 +1,12 @@
+import { EVENT_FORMATS } from '../../../helpers/eventsFormats'
 import '../../../styles/components/sections/events/eventsFormats.scss'
 
-export const EventsFormats = () => (
+interface EventsFormatsProps {
+  selectedId: string
+  onSelect: (id: string) => void
+}
+
+export const EventsFormats = ({ selectedId, onSelect }: EventsFormatsProps) => (
   <section className="events-formats">
     <div className="page-container">
       <div className="formats-head">
@@ -9,35 +15,40 @@ export const EventsFormats = () => (
       </div>
 
       <div className="formats-grid">
-        <article className="format-card">
-          <img src="/images/events/poster-decouverte-ciel.jpg" alt="Affiche de la Soirée découverte du ciel : la galaxie M51 et le logo Astroshare" />
-          <div className="format-text">
-            <div className="format-tags">
-              {/* <span className="tag tag-yellow">En billetterie</span> */}
-              <span className="tag tag-lavande">Tout public</span>
-            </div>
-            <h3>Soirée découverte du ciel</h3>
-            <p>
-              Apprendre à lire le ciel à l'œil nu, puis observer au télescope la Lune, les
-              planètes et le ciel profond selon la saison.
-            </p>
-          </div>
-        </article>
+        {EVENT_FORMATS.map((format) => {
+          const selected = format.id === selectedId
 
-        <article className="format-card">
-          <div className="format-thumb">
-            <img src="/images/home/tool-space-weather.jpg" alt="Le Soleil vu par la sonde Solar Orbiter" />
-            <span className="format-credit">ESA &amp; NASA / Solar Orbiter</span>
-          </div>
-          <div className="format-text">
-            <div className="format-tags">
-              <span className="tag tag-soft">Bientôt</span>
-              <span className="tag tag-lavande">En journée</span>
-            </div>
-            <h3>Observation du Soleil</h3>
-            <p>Observer notre étoile en toute sécurité, avec des instruments équipés de filtres adaptés.</p>
-          </div>
-        </article>
+          return (
+            <article
+              className={`format-card${format.comingSoon ? ' is-disabled' : ''}${selected ? ' is-selected' : ''}`}
+              key={format.id}
+              role={format.comingSoon ? undefined : 'button'}
+              tabIndex={format.comingSoon ? undefined : 0}
+              aria-pressed={format.comingSoon ? undefined : selected}
+              onClick={format.comingSoon ? undefined : () => onSelect(format.id)}
+              onKeyDown={format.comingSoon ? undefined : (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  onSelect(format.id)
+                }
+              }}
+            >
+              <div className="format-thumb">
+                <img src={format.image} alt={format.imageAlt} />
+                {format.credit && <span className="format-credit">{format.credit}</span>}
+              </div>
+              <div className="format-text">
+                <div className="format-tags">
+                  {format.tags.map((tag) => (
+                    <span className={`tag tag-${tag.variant}`} key={tag.label}>{tag.label}</span>
+                  ))}
+                </div>
+                <h3>{format.title}</h3>
+                <p>{format.summary}</p>
+              </div>
+            </article>
+          )
+        })}
       </div>
     </div>
   </section>
