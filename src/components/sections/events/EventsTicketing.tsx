@@ -90,8 +90,6 @@ export const EventsTicketing = () => {
         </div>
 
         <div className="ticketing-card">
-          <img src="/images/events/billetweb-banner.jpg" alt="Bannière de la boutique Billetweb : Soirée découverte du ciel" />
-
           {billetwebConfig.shopUrl && (
             <div
               ref={containerRef}
