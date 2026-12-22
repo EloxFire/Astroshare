@@ -52,6 +52,12 @@
     }
   }
 
+  .widget-container {
+    width: 100%;
+
+    iframe { display: block; width: 100%; border: none; }
+  }
+
   .ticketing-widget {
     min-height: 480px;
     border-radius: variables.$radius-md;
