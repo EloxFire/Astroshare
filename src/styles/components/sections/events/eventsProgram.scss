@@ -1,0 +1,91 @@
+@use '../../../variables';
+
+.events-program {
+  padding-top: 160px;
+
+  @media screen and (max-width: 992px) {
+    padding-top: 96px;
+  }
+
+  .program-head {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 64px;
+
+    h2 {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin: 0;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(variables.$white, 0.85);
+      margin: 0;
+    }
+
+    .program-note {
+      color: rgba(variables.$white, 0.6);
+      font-size: 0.9rem;
+    }
+  }
+
+  h3 {
+    font-family: variables.$zt-font;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin: 0 0 24px;
+  }
+
+  .program-timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .program-step {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 32px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(variables.$white, 0.18);
+
+    &:last-child { border-bottom: 1px solid rgba(variables.$white, 0.18); }
+
+    @media screen and (max-width: 640px) {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .step-time {
+      font-family: variables.$dm-font;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: variables.$accent_light;
+    }
+
+    .step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-title {
+      font-family: variables.$zt-font;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    p {
+      font-family: variables.$dm-font;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(variables.$white, 0.7);
+      margin: 0;
+    }
+  }
+}

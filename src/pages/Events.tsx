@@ -1,5 +1,6 @@
 import EventsHero from '../components/sections/events/EventsHero'
 import EventsFormats from '../components/sections/events/EventsFormats'
+import EventsProgram from '../components/sections/events/EventsProgram'
 import EventsTicketing from '../components/sections/events/EventsTicketing'
 import EventsHowItWorks from '../components/sections/events/EventsHowItWorks'
 import EventsPracticalInfo from '../components/sections/events/EventsPracticalInfo'
@@ -9,6 +10,7 @@ const Events = () => (
   <>
     <EventsHero />
     <EventsFormats />
+    <EventsProgram />
     <EventsTicketing />
     <EventsHowItWorks />
     <EventsPracticalInfo />

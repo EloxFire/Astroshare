@@ -54,6 +54,27 @@
       opacity: 0.75;
     }
 
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      padding-left: 20px;
+
+      li {
+        font-family: variables.$dm-font;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        opacity: 0.75;
+      }
+    }
+
+    .practical-note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
     &.variant-lavande { background-color: variables.$accent_light; }
     &.variant-yellow { background-color: variables.$yellow_light; }
     &.variant-off-white { background-color: variables.$off_white; }
